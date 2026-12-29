@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="cyan">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Himanshu Kumar Rout — PixelNest 3D Portfolio</title>
+    <meta
+      name="description"
+      content="PixelNest — Interactive 3D personal portfolio of Himanshu Kumar Rout, B.Tech Computer Science student focused on Cybersecurity, SOC Analysis, Python, and Full-Stack Development."
+    />
+    <meta name="theme-color" content="#0a0a0d" />
+    <meta property="og:title" content="Himanshu Kumar Rout — PixelNest" />
+    <meta
+      property="og:description"
+      content="Cybersecurity, Python & Full-Stack portfolio featuring interactive 3D PrismCore WebGL graphics and project case studies."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="./og-image.png" />
+    <meta name="twitter:title" content="Himanshu Kumar Rout — PixelNest" />
+    <meta
+      name="twitter:description"
+      content="Interactive 3D portfolio — Cybersecurity, SOC Analysis, Python & Full-Stack Development."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('pixelnest:theme');
+          if (saved === 'gold' || saved === 'cyan') {
+            document.documentElement.setAttribute('data-theme', saved);
+          } else {
+            document.documentElement.setAttribute('data-theme', 'cyan');
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'cyan');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

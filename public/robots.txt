@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://himanshukumarrout.github.io/PixelNest/sitemap.xml

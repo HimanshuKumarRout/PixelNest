@@ -1,0 +1,62 @@
+:root {
+  /* Core Surfaces & Ink */
+  --bg-canvas: #0a0a0d;
+  --bg-surface-1: rgba(16, 17, 23, 0.88);
+  --bg-surface-2: rgba(28, 28, 35, 0.82);
+  --bg-surface-3: #24242d;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-primary: #f5f5f7;
+  --text-secondary: #b8b8c2;
+  --text-muted: #8d8d9d;
+  --status-success: #34d399;
+  --status-warning: #fbbf24;
+  --status-error: #f87171;
+
+  /* Typography */
+  --ff-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --ff-body: 'Poppins', system-ui, -apple-system, sans-serif;
+  --ff-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & Shadows */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+  --shadow-card: 0 20px 50px -20px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-elevated: 0 30px 80px -24px rgba(0, 0, 0, 0.82), 0 0 0 1px var(--accent-border);
+  --blur-glass: blur(16px) saturate(135%);
+
+  /* Z-Index Layers */
+  --z-canvas: 0;
+  --z-atmosphere: 1;
+  --z-content: 10;
+  --z-nav: 30;
+  --z-modal: 60;
+  --z-palette: 70;
+  --z-toast: 80;
+}
+
+/* Polar Cyan (default — pairs well with Cybersecurity / SOC & 3D prism optics) */
+:root,
+[data-theme='cyan'] {
+  --accent-primary: #38bdf8;
+  --accent-secondary: #818cf8;
+  --accent-glow: rgba(56, 189, 248, 0.2);
+  --accent-glow-soft: rgba(129, 140, 248, 0.14);
+  --accent-border: rgba(56, 189, 248, 0.36);
+  --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+  --accent-ink: #0b1020;
+}
+
+/* Amber Forge (switchable warm gold-amber studio accent) */
+[data-theme='gold'] {
+  --accent-primary: #ffdb70;
+  --accent-secondary: #d4a84f;
+  --accent-glow: rgba(255, 219, 112, 0.18);
+  --accent-glow-soft: rgba(212, 168, 79, 0.12);
+  --accent-border: rgba(255, 219, 112, 0.35);
+  --accent-gradient: linear-gradient(135deg, #ffdb70 0%, #c9973b 100%);
+  --accent-ink: #121216;
+}
