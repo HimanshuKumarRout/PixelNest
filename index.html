@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="cyan">
+<html lang="en" data-theme="gold">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -29,14 +29,14 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('pixelnest:theme');
+          var saved = localStorage.getItem('pixelnest:theme:v2');
           if (saved === 'gold' || saved === 'cyan') {
             document.documentElement.setAttribute('data-theme', saved);
           } else {
-            document.documentElement.setAttribute('data-theme', 'cyan');
+            document.documentElement.setAttribute('data-theme', 'gold');
           }
         } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'cyan');
+          document.documentElement.setAttribute('data-theme', 'gold');
         }
       })();
     </script>

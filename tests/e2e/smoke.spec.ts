@@ -14,14 +14,14 @@ test('navigates across tabs, filters projects, and toggles theme', async ({ page
   await expect(page.getByRole('dialog')).toBeHidden();
 
   await page.getByRole('button', { name: /Switch theme/i }).click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'gold');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'cyan');
 });
 
-test('supports reduced-motion fallback without errors', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+test('supports Calm fallback toggle without errors', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
+  await page.getByRole('button', { name: /Reduce 3D motion/i }).click();
   await expect(page.getByTestId('static-3d-fallback')).toBeVisible();
   expect(errors).toEqual([]);
 });

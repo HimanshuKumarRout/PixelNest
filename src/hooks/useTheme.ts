@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 export type ThemePreset = 'cyan' | 'gold';
 
-const STORAGE_KEY = 'pixelnest:theme';
+const STORAGE_KEY = 'pixelnest:theme:v2';
 
 function getInitialTheme(): ThemePreset {
   if (typeof document !== 'undefined') {
@@ -10,7 +10,7 @@ function getInitialTheme(): ThemePreset {
     if (attr === 'gold' || attr === 'cyan') return attr;
   }
   const envDefault = import.meta.env.VITE_DEFAULT_THEME;
-  return envDefault === 'gold' ? 'gold' : 'cyan';
+  return envDefault === 'cyan' ? 'cyan' : 'gold';
 }
 
 export function useTheme() {

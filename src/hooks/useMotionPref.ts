@@ -1,22 +1,22 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 
-const STORAGE_KEY = 'pixelnest:motion';
+const STORAGE_KEY = 'pixelnest:motion:v2';
 
-function getSystemReduced(): boolean {
-  if (typeof window === 'undefined' || !window.matchMedia) return false;
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
+/**
+ * Defaults to live 3D mode (`true`) on first visit so browsers/OS settings that
+ * turn animations off don't silently hide the 3D centerpiece. Visitors can switch
+ * to Calm mode anytime with the header toggle (persisted in localStorage).
+ */
 function getInitialMotionEnabled(): boolean {
   if (typeof window === 'undefined') return true;
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === 'on') return true;
     if (saved === 'off') return false;
+    if (saved === 'on') return true;
   } catch {
     // Ignore storage issues
   }
-  return !getSystemReduced();
+  return true;
 }
 
 export function useMotionPref() {
@@ -34,21 +34,6 @@ export function useMotionPref() {
   const toggleMotion = useCallback(() => {
     setMotion(!motionEnabled);
   }, [motionEnabled, setMotion]);
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const mql = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const onChange = (e: MediaQueryListEvent) => {
-      try {
-        if (localStorage.getItem(STORAGE_KEY)) return;
-      } catch {
-        // ignore
-      }
-      setMotionEnabled(!e.matches);
-    };
-    mql.addEventListener?.('change', onChange);
-    return () => mql.removeEventListener?.('change', onChange);
-  }, []);
 
   return { motionEnabled, setMotion, toggleMotion };
 }

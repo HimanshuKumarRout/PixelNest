@@ -9,7 +9,7 @@ Personal 3D portfolio of **Himanshu Kumar Rout** ([github.com/HimanshuKumarRout]
 ## Features
 
 - **Interactive 3D Hero (`PrismCore`)** — Procedural Three.js / React Three Fiber sculpture with tilted orbital rings, starfield particles, smooth mouse/scroll parallax, `webglcontextlost` recovery, visibility throttling, and zero-GPU SVG fallback (`prefers-reduced-motion` + manual **3D On / Calm** toggle).
-- **Dual Accent Themes** — Instant switching between **Polar Cyan** (default) and **Amber Forge** (`gold`), smoothly updating both UI tokens and live 3D materials without reload.
+- **Dual Accent Themes** — Instant switching between **Amber Forge** (`gold`, default) and **Polar Cyan** (`cyan`), smoothly updating both UI tokens and live 3D materials without reload.
 - **Spatial Identity Rail** — Profile portrait, role badge, live IST clock, copyable email, GitHub/LinkedIn/email links, collapsible mobile contact drawer, and one-click **Download CV** (exact original resume PDF).
 - **Projects & Repositories (`16` Curated)** — Filterable across `Cybersecurity`, `AI / ML`, `Full-Stack`, and `Web / UI` with bespoke procedural SVG covers and deep-linked case-study modals (led by **`VaultScan`**, **`CyberGuard`**, **`Cattle-Breed-Detection`**, **`BioShield-AI`**, **`EduAnalytics`**, and **`ATTENDANCE-MANAGEMENT-SYSTEM`**).
 - **Resume / CV** — Full CV summary, Education (`ABIT, Cuttack · CGPA 8.6/10`), **CTTC Bhubaneswar (MSME)** Cyber Security Industrial Training, Certifications (**University of Michigan**, **Duke University**, **IBM**), 12 focused technical projects, skill bars, languages, core concepts, and downloadable PDF.
