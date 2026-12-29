@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -12,6 +13,11 @@ interface ModalProps {
   maxWidthClass?: string;
 }
 
+/**
+ * Portals into `document.body` so ancestor `transform` / `backdrop-filter`
+ * (e.g., Framer Motion tab wrappers & `.glass-panel`) never trap `position: fixed`
+ * or push the modal down the page.
+ */
 export function Modal({
   open,
   onClose,
@@ -22,7 +28,14 @@ export function Modal({
 }: ModalProps) {
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (open && bodyRef.current) {
+      bodyRef.current.scrollTop = 0;
+    }
+  }, [open, title]);
 
   useEffect(() => {
     if (!open) return;
@@ -70,7 +83,9 @@ export function Modal({
     };
   }, [open, onClose]);
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
@@ -124,12 +139,16 @@ export function Modal({
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="max-h-[calc(88vh-76px)] overflow-y-auto px-5 py-5 sm:px-6 sm:py-6">
+            <div
+              ref={bodyRef}
+              className="max-h-[calc(88vh-76px)] overflow-y-auto px-5 py-5 sm:px-6 sm:py-6"
+            >
               {children}
             </div>
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }
